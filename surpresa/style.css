@@ -1,0 +1,156 @@
+/* Variáveis de Cores e Identidades Visuais */
+:root {
+    --spotify-green: #1DB954;
+    --insta-pink: #E1306C;
+    --whatsapp-green: #075E54;
+    --whatsapp-light: #25D366;
+    --tiktok-cyan: #00f2fe;
+    --tiktok-magenta: #fe0979;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0f0a15;
+    overflow-x: hidden;
+}
+
+/* Brilho romântico de fundo desfocado */
+.ambient-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(235, 94, 154, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Moldura Inteligente de Smartphone Virtual (Mockup) */
+.phone-container {
+    position: relative;
+    width: 375px;
+    height: 812px;
+    background: #000;
+    border: 12px solid #1e1e24;
+    border-radius: 48px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(254, 9, 121, 0.15);
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 10;
+}
+
+/* Barra Virtual de Retorno do iOS */
+.home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 100;
+    transition: background-color 0.3s;
+}
+
+.home-indicator:hover {
+    background-color: #fff;
+}
+
+/* Ilha Dinâmica Virtual do Notch */
+.dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 30px;
+    background-color: #000;
+    border-radius: 20px;
+    z-index: 101;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    color: #fff;
+    font-size: 10px;
+}
+
+.dynamic-island.expanded {
+    width: 240px;
+    height: 40px;
+    background-color: #121212;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Scrollbars customizadas para interface compacta */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 4px;
+}
+
+/* Transições Fluidas de Layout */
+.app-view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s cubic-bezier(0.1, 0.76, 0.55, 0.94), opacity 0.3s ease;
+    z-index: 10;
+}
+
+/* Coração gigante pulsando ao dar Double Tap no Instagram */
+@keyframes heartPulse {
+    0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+    50% { transform: scale(1.3) rotate(-45deg); opacity: 0.9; }
+    70% { transform: scale(1) rotate(-45deg); opacity: 1; }
+    100% { transform: scale(0.8) rotate(-45deg); opacity: 0; }
+}
+
+.heart-overlay {
+    animation: heartPulse 0.8s ease-out forwards;
+}
+
+/* Rotação lenta dos discos de vinil/música */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+    animation: spin 8s linear infinite;
+}
+
+/* Efeito Ken Burns de Zoom Lento e Moderno */
+@keyframes kenBurns {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15) translate(1%, -1%); }
+    100% { transform: scale(1); }
+}
+
+.ken-burns {
+    animation: kenBurns 12s ease-in-out infinite alternate;
+}
+
+/* Indicadores de digitação suave (WhatsApp) */
+.typing-dot {
+    animation: typingAnimation 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingAnimation {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-4px); }
+}

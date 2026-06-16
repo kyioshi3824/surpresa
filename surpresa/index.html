@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal dos Namorados - Nosso Universo Virtual</title>
+    <!-- Tailwind CSS para Estilização de Layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Seu arquivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-white px-4 py-8 select-none relative">
+
+    <!-- Fundo de Ambiente Estetizado -->
+    <div class="ambient-glow top-1/4 left-1/4"></div>
+    <div class="ambient-glow bottom-1/4 right-1/4"></div>
+
+    <header class="text-center mb-6 hidden md:block z-10">
+        <h1 class="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-pink-500 via-red-500 to-amber-500 bg-clip-text text-transparent font-['Outfit']">
+            Portal do Nosso Amor 💖
+        </h1>
+        <p class="text-gray-400 mt-2 text-sm max-w-md">
+            Desenvolvido especialmente para você. Navegue nos aplicativos para liberar as recordações e fases da nossa história.
+        </p>
+    </header>
+
+    <!-- CONTAINER DO SMARTPHONE VIRTUAL -->
+    <div class="phone-container" id="phone">
+
+        <!-- Ilha Dinâmica (Notificações Especiais) -->
+        <div class="dynamic-island" id="dynamicIsland">
+            <span id="dynamicText" class="truncate font-semibold tracking-wide text-[11px]">Amor Virtual 💖</span>
+        </div>
+
+        <!-- Barra de Status Virtual (Hora, Bateria, Rede) -->
+        <div class="absolute top-0 left-0 w-full px-6 pt-3 flex justify-between items-center text-xs font-semibold z-50 text-white pointer-events-none">
+            <span id="virtualClock">12:00</span>
+            <div class="flex items-center space-x-1.5">
+                <!-- Ícone Sinal de Rede -->
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.13 19.64 10.53 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+                <!-- Bateria -->
+                <div class="w-5 h-2.5 border border-white/60 rounded-sm p-0.5 flex items-center">
+                    <div class="h-full w-full bg-white rounded-2xs"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA DE BLOQUEIO (LOCKSCREEN) -->
+        <div class="app-view bg-cover bg-center flex flex-col justify-between p-6 pb-12 z-40 transition-all duration-500" id="lockscreen" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=600');">
+            <!-- Data e Hora Grande -->
+            <div class="text-center mt-12">
+                <p class="text-sm font-medium tracking-widest text-white/80 uppercase" id="lockDate">Terça, 16 de Junho</p>
+                <h1 class="text-6xl font-light tracking-tighter mt-1 font-['Outfit']" id="lockClock">12:00</h1>
+                <p class="text-xs text-white/60 mt-2 font-medium">✨ Nosso celular secreto</p>
+            </div>
+
+            <!-- Notificação Carinhosa Virtual -->
+            <div class="w-full bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10 animate-pulse cursor-pointer shadow-lg transform transition active:scale-95" onclick="showFirstAppTip()">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-tr from-pink-500 to-red-500 w-9 h-9 rounded-full flex items-center justify-center text-lg shadow-inner">💝</div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-xs text-pink-300 uppercase tracking-wide">Amor da minha vida</span>
+                            <span class="text-[10px] text-white/50">Agora mesmo</span>
+                        </div>
+                        <p class="text-xs font-semibold text-white mt-0.5">Você tem uma nova surpresa especial te esperando!</p>
+                        <p class="text-[10px] text-white/70 mt-1">Deslize para cima ou clique para destrancar...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão Desbloquear -->
+            <div class="flex flex-col items-center">
+                <button onclick="unlockPhone()" class="bg-gradient-to-r from-pink-600 to-red-500 hover:from-pink-500 hover:to-red-400 text-white font-bold py-3.5 px-8 rounded-full text-sm shadow-xl shadow-pink-500/20 active:scale-95 transform transition duration-200 uppercase tracking-wider flex items-center space-x-2">
+                    <span>Entrar no nosso mundo</span>
+                    <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 15l7-7 7 7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- TELA INICIAL (HOMESCREEN / HUB) -->
+        <div class="app-view bg-cover bg-center hidden flex-col justify-between p-6 pb-12 z-35" id="homescreen" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&q=80&w=600');">
+            
+            <!-- Grid de Apps -->
+            <div class="grid grid-cols-4 gap-x-4 gap-y-6 mt-16 px-2">
+                <!-- App 1: Spotify -->
+                <div class="flex flex-col items-center cursor-pointer" onclick="openApp('spotify')">
+                    <div class="w-14 h-14 bg-[#121212] rounded-2xl flex items-center justify-center shadow-lg transform active:scale-90 transition relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-[#1DB954] opacity-0 group-hover:opacity-10 transition"></div>
+                        <svg class="w-9 h-9 text-[#1DB954]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.377-1.454-5.37-1.783-8.893-.982-.336.075-.668-.135-.744-.47-.077-.337.135-.669.47-.745 3.856-.88 7.15-.502 9.81 1.13.294.178.385.56.204.86zm1.224-2.72c-.227.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.078-1.182-.413.125-.847-.107-.972-.52-.125-.413.107-.847.52-.972 3.676-1.114 8.246-.574 11.345 1.332.37.227.49.707.26 1.074zm.107-2.846C14.42 8.58 8.653 8.39 5.313 9.4c-.51.155-1.04-.136-1.196-.647-.154-.51.137-1.04.647-1.197 3.83-1.16 10.203-.942 14.254 1.463.458.272.607.87.335 1.33-.27.46-.87.61-1.33.337z"/>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-semibold text-white/90 mt-1 text-center shadow-sm">Spotify</span>
+                </div>
+
+                <!-- App 2: Instagram -->
+                <div class="flex flex-col items-center cursor-pointer" onclick="openApp('instagram')" id="app-instagram">
+                    <div class="w-14 h-14 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] rounded-2xl flex items-center justify-center shadow-lg transform active:scale-90 transition relative overflow-hidden" id="bg-instagram">
+                        <svg class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <div class="absolute inset-0 bg-black/60 flex items-center justify-center" id="lock-instagram">
+                            <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-semibold text-white/90 mt-1 text-center">Instagram</span>
+                </div>
+
+                <!-- App 3: WhatsApp -->
+                <div class="flex flex-col items-center cursor-pointer" onclick="openApp('whatsapp')" id="app-whatsapp">
+                    <div class="w-14 h-14 bg-[#25D366] rounded-2xl flex items-center justify-center shadow-lg transform active:scale-90 transition relative overflow-hidden" id="bg-whatsapp">
+                        <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.503-5.73-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.437.002 9.861-4.416 9.864-9.852.002-2.633-1.018-5.11-2.875-6.97C16.386 1.933 13.903.916 11.274.916c-5.441 0-9.866 4.418-9.869 9.854-.001 1.795.473 3.5 1.39 4.961l-.994 3.63 3.73-.977z"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-black/60 flex items-center justify-center" id="lock-whatsapp">
+                            <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-semibold text-white/90 mt-1 text-center">WhatsApp</span>
+                </div>
+
+                <!-- App 4: TikTok -->
+                <div class="flex flex-col items-center cursor-pointer" onclick="openApp('tiktok')" id="app-tiktok">
+                    <div class="w-14 h-14 bg-black rounded-2xl flex items-center justify-center shadow-lg border border-white/10 transform active:scale-90 transition relative overflow-hidden" id="bg-tiktok">
+                        <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.01 1.62 4.14.99 1.13 2.39 1.88 3.91 2.08v3.91c-1.28-.15-2.52-.66-3.56-1.46-.86-.66-1.54-1.52-2.01-2.5-.04 2.93.02 5.85-.02 8.78-.1 2.01-.84 3.95-2.14 5.48-1.54 1.8-3.87 2.87-6.23 2.92-2.19.04-4.38-.79-5.96-2.31-1.74-1.68-2.67-4.11-2.45-6.52.21-2.33 1.55-4.48 3.58-5.63 1.54-.88 3.34-1.2 5.12-.91v4.03c-.92-.21-1.9-.07-2.73.41-.95.55-1.56 1.55-1.62 2.65-.08 1.42.89 2.76 2.29 3.06.91.2 1.89-.04 2.6-.64.71-.61 1.07-1.56 1.03-2.49.03-4.88.01-9.76.02-14.64z"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-black/60 flex items-center justify-center" id="lock-tiktok">
+                            <svg class="w-5 h-5 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-semibold text-white/90 mt-1 text-center">TikTok</span>
+                </div>
+            </div>
+
+            <!-- Footer / Doca inferior -->
+            <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-3 mx-2 flex justify-around border border-white/10 shadow-xl">
+                <div class="w-12 h-12 bg-pink-500/20 rounded-2xl flex items-center justify-center text-pink-300">💖</div>
+                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-white/80">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                </div>
+                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-white/80">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                </div>
+                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-white/80">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- APP 1: SPOTIFY (O SOM DO NOSSO AMOR) -->
+        <div class="app-view bg-[#121212] hidden flex-col justify-between pt-12 pb-6 px-5 z-30 overflow-y-auto" id="app-spotify-view">
+            <div class="flex justify-between items-center text-xs text-gray-400 font-bold mb-4">
+                <button onclick="goHome()" class="hover:text-white p-1">✕ Fechar</button>
+                <span class="uppercase tracking-widest text-[10px]">Tocando da sua Playlist</span>
+                <span class="w-4"></span>
+            </div>
+
+            <!-- Capa do Álbum -->
+            <div class="w-full flex justify-center my-2">
+                <div class="w-56 h-56 bg-gradient-to-br from-pink-500 to-red-600 rounded-lg shadow-2xl flex flex-col items-center justify-center text-center p-4 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-black/20"></div>
+                    <span class="text-6xl z-10 mb-2 animate-bounce">🎧</span>
+                    <h3 class="text-white font-black text-lg leading-tight z-10 font-['Outfit']">Nosso Amor em 1º Lugar</h3>
+                    <p class="text-white/80 text-[10px] uppercase tracking-wider font-semibold z-10 mt-1">Playlist Exclusiva</p>
+                </div>
+            </div>
+
+            <!-- Título e Detalhes -->
+            <div class="flex justify-between items-center mt-4">
+                <div>
+                    <h2 class="text-xl font-bold text-white tracking-tight">O Som do Nosso Coração</h2>
+                    <p class="text-sm text-gray-400 font-medium">Você & Eu • O Álbum da Nossa Vida</p>
+                </div>
+                <button class="text-[#1DB954]" onclick="toggleLikeSpotify(this)">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+            </div>
+
+            <!-- Container de Letra -->
+            <div class="bg-gradient-to-b from-emerald-900/40 to-[#121212] rounded-xl p-4 mt-4 border border-white/5 flex-1 flex flex-col justify-between">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Letra da Música (Parte 1)</span>
+                    <span class="text-[10px] text-gray-400">Sincronizado</span>
+                </div>
+                
+                <div class="overflow-y-auto max-h-40 text-left space-y-3 py-2 pr-1" id="spotifyLyricsContainer">
+                    <p class="text-gray-500 font-bold text-base transition-colors duration-300 lyric-line" data-time="0">Desde o primeiro dia em que nossos olhos se cruzaram...</p>
+                    <p class="text-gray-500 font-bold text-base transition-colors duration-300 lyric-line" data-time="5">Eu soube que minha melodia favorita seria o som do seu riso.</p>
+                    <p class="text-gray-500 font-bold text-base transition-colors duration-300 lyric-line" data-time="10">Passamos por tantos momentos, canções e noites sob as estrelas...</p>
+                    <p class="text-gray-500 font-bold text-base transition-colors duration-300 lyric-line" data-time="15">Que se tornaram a nossa trilha sonora particular de felicidade.</p>
+                    <p class="text-gray-500 font-bold text-base transition-colors duration-300 lyric-line" data-time="20">Meu amor por você é como uma música perfeita: nunca cansa de repetir.</p>
+                    <p class="text-gray-500 font-bold text-base transition-colors duration-300 lyric-line" data-time="25">E mal posso esperar para compor os próximos refrões ao seu lado. ❤️</p>
+                </div>
+
+                <div class="mt-4">
+                    <div class="relative w-full h-1 bg-gray-600 rounded-full cursor-pointer" onclick="seekAudio(event)" id="spotifyProgressBarOuter">
+                        <div class="absolute top-0 left-0 h-full bg-[#1DB954] rounded-full w-0 transition-all duration-100" id="spotifyProgressBar"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-gray-400 mt-2 font-medium">
+                        <span id="spotifyCurrentTime">0:00</span>
+                        <span id="spotifyTotalTime">0:30</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles do Player -->
+            <div class="flex flex-col items-center mt-4">
+                <canvas id="spotifyWaveform" class="w-full h-8 mb-4 opacity-70"></canvas>
+
+                <div class="flex items-center space-x-6">
+                    <button class="text-gray-400 hover:text-white" onclick="changeSong(-1)">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                    </button>
+                    <button class="bg-white hover:scale-105 text-black rounded-full p-3.5 shadow-lg flex items-center justify-center transition" onclick="togglePlaySpotify()">
+                        <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24" id="spotifyPlayBtn">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </button>
+                    <button class="text-gray-400 hover:text-white" onclick="changeSong(1)">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zm9-12v12h2V6z"/></svg>
+                    </button>
+                </div>
+
+                <button onclick="openWrappedModal()" class="w-full mt-5 bg-gradient-to-r from-emerald-500 to-[#1DB954] hover:from-emerald-400 text-black font-black py-3 rounded-full text-xs uppercase tracking-widest shadow-lg transform active:scale-95 transition">
+                    Ver Nossa Retrospectiva 📊
+                </button>
+            </div>
+        </div>
+
+        <!-- MODAL: RETROSPECTIVA WRAPPED -->
+        <div class="absolute inset-0 bg-black/90 z-50 hidden flex-col justify-between p-6 pt-12" id="wrappedModal">
+            <div class="flex justify-end">
+                <button class="text-white/70 hover:text-white text-xs font-bold bg-white/10 px-3 py-1.5 rounded-full" onclick="closeWrappedModal()">Fechar</button>
+            </div>
+
+            <div class="flex-1 flex flex-col justify-center items-center text-center px-4">
+                <div class="space-y-6" id="wrappedSlide-1">
+                    <span class="text-5xl animate-bounce">👑</span>
+                    <h2 class="text-2xl font-black text-emerald-400 font-['Outfit']">Seu Artista mais Ouvido:</h2>
+                    <p class="text-4xl font-extrabold tracking-tight text-white leading-tight">Você!</p>
+                    <p class="text-sm text-gray-400 italic">"Consumindo 100% dos meus pensamentos diários e batimentos cardíacos."</p>
+                </div>
+
+                <div class="space-y-6 hidden" id="wrappedSlide-2">
+                    <span class="text-5xl animate-spin-slow">🎵</span>
+                    <h2 class="text-2xl font-black text-pink-400 font-['Outfit']">Gênero Musical Favorito:</h2>
+                    <p class="text-4xl font-extrabold tracking-tight text-white leading-tight">Seus Risos</p>
+                    <p class="text-sm text-gray-400 italic">"O melhor som de alta fidelidade que eu poderia escutar para sempre."</p>
+                </div>
+
+                <div class="space-y-6 hidden" id="wrappedSlide-3">
+                    <span class="text-5xl">⏱️</span>
+                    <h2 class="text-2xl font-black text-amber-400 font-['Outfit']">Minutos Ouvidos:</h2>
+                    <p class="text-4xl font-extrabold tracking-tight text-white leading-tight" id="wrappedMinutes">Calculando...</p>
+                    <p class="text-xs text-gray-400">Total acumulado desde o primeiro dia de amor.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center space-y-4">
+                <div class="flex space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-white" id="dot-1"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/30" id="dot-2"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/30" id="dot-3"></span>
+                </div>
+                <button onclick="nextWrappedSlide()" id="wrappedNextBtn" class="bg-emerald-400 hover:bg-emerald-300 text-black font-extrabold px-8 py-3 rounded-full text-xs uppercase tracking-widest transition">
+                    Próximo Fato ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- APP 2: INSTAGRAM (O FEED DAS NOSSAS MEMÓRIAS) -->
+        <div class="app-view bg-black hidden flex-col justify-between pt-12 pb-6 z-30" id="app-instagram-view">
+            <div class="px-4 py-2 border-b border-white/10 flex justify-between items-center">
+                <span class="font-['Playfair_Display'] italic text-2xl font-bold tracking-wide text-white">Instagram</span>
+                <div class="flex space-x-4 items-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+                    <div class="relative cursor-pointer" onclick="showAppNotification('instagram', 'Amor te mandou uma direct!')">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] font-bold rounded-full w-4.5 h-4.5 flex items-center justify-center">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed e Stories -->
+            <div class="flex-1 overflow-y-auto" id="instaScrollArea">
+                <div class="flex space-x-4 p-4 border-b border-white/10 overflow-x-auto">
+                    <!-- Story 1 -->
+                    <div class="flex flex-col items-center flex-shrink-0 cursor-pointer" onclick="openStory(1)">
+                        <div class="p-[2.5px] bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 rounded-full">
+                            <div class="w-14 h-14 bg-black rounded-full p-[2px]">
+                                <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150" class="w-full h-full object-cover rounded-full">
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-gray-300 mt-1">Nós Dois</span>
+                    </div>
+
+                    <!-- Story 2 -->
+                    <div class="flex flex-col items-center flex-shrink-0 cursor-pointer" onclick="openStory(2)">
+                        <div class="p-[2.5px] bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 rounded-full">
+                            <div class="w-14 h-14 bg-black rounded-full p-[2px]">
+                                <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=150" class="w-full h-full object-cover rounded-full">
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-gray-300 mt-1">Caretas 🤪</span>
+                    </div>
+
+                    <!-- Story 3 -->
+                    <div class="flex flex-col items-center flex-shrink-0 cursor-pointer" onclick="openStory(3)">
+                        <div class="p-[2.5px] bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 rounded-full">
+                            <div class="w-14 h-14 bg-black rounded-full p-[2px]">
+                                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=150" class="w-full h-full object-cover rounded-full">
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-gray-300 mt-1">Aventuras</span>
+                    </div>
+                </div>
+
+                <!-- Feed Post 1 -->
+                <div class="border-b border-white/5 pb-4">
+                    <div class="flex items-center justify-between p-3">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-500 to-yellow-500 p-0.5">
+                                <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover rounded-full">
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-white">nosso_universo</span>
+                                <p class="text-[9px] text-gray-400">São Paulo, Brasil</p>
+                            </div>
+                        </div>
+                        <span class="text-white font-bold">•••</span>
+                    </div>
+
+                    <!-- Carrossel -->
+                    <div class="relative w-full aspect-square bg-[#121212] flex items-center justify-center text-center overflow-hidden" id="instaCarousel">
+                        <div class="absolute inset-0 flex flex-col justify-center items-center p-8 transition-transform duration-300 transform translate-x-0" id="instaSlide-1">
+                            <span class="text-4xl mb-4">📖</span>
+                            <h4 class="text-base font-bold text-pink-400 font-['Outfit']">Nossa Carta: Parte 2</h4>
+                            <p class="text-sm text-gray-200 mt-3 font-medium leading-relaxed">
+                                "Sabe, cada post, foto e memória que compartilhamos se transformou em uma página incrível do livro mais bonito do universo."
+                            </p>
+                            <span class="text-[10px] text-gray-500 mt-6 font-bold">Deslize para a esquerda ➔</span>
+                        </div>
+                        <div class="absolute inset-0 flex flex-col justify-center items-center p-8 transition-transform duration-300 transform translate-x-full" id="instaSlide-2">
+                            <h4 class="text-base font-bold text-pink-400 font-['Outfit']">Amando Seus Detalhes</h4>
+                            <p class="text-sm text-gray-200 mt-3 font-medium leading-relaxed">
+                                "Eu amo a forma como você enxerga o mundo, como morde os lábios quando está concentrada e o calor do seu abraço que desfaz qualquer dia ruim."
+                            </p>
+                            <span class="text-[10px] text-gray-500 mt-6 font-bold">Último parágrafo ➔</span>
+                        </div>
+                        <div class="absolute inset-0 flex flex-col justify-center items-center p-8 transition-transform duration-300 transform translate-x-full" id="instaSlide-3">
+                            <h4 class="text-base font-bold text-pink-400 font-['Outfit']">O Destino Traçado</h4>
+                            <p class="text-sm text-gray-200 mt-3 font-medium leading-relaxed">
+                                "Nenhum feed de rede social será suficiente para expressar o tamanho do orgulho que sinto em ser seu parceiro. Te amo!"
+                            </p>
+                            <span class="text-[10px] text-emerald-400 mt-6 font-bold">✓ Parte 2 Concluída!</span>
+                        </div>
+                    </div>
+
+                    <!-- Indicadores -->
+                    <div class="flex justify-between items-center px-4 pt-3">
+                        <div class="flex space-x-3">
+                            <button onclick="prevInstaSlide()" class="text-white hover:text-pink-400 font-bold text-xs">◀ Voltar</button>
+                            <button onclick="nextInstaSlide()" class="text-white hover:text-pink-400 font-bold text-xs">Avançar ▶</button>
+                        </div>
+                        <div class="flex space-x-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white" id="instaDot-1"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-white/30" id="instaDot-2"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-white/30" id="instaDot-3"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feed Post 2 (Double Tap com Correção do ondblclick) -->
+                <div class="pb-6">
+                    <div class="flex items-center space-x-2 p-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-pink-500 to-yellow-500 p-0.5">
+                            <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover rounded-full">
+                        </div>
+                        <span class="text-xs font-bold text-white">nosso_universo</span>
+                    </div>
+
+                    <div class="relative w-full aspect-square bg-[#0a0a0a] overflow-hidden cursor-pointer" id="instaFeedImg" ondblclick="triggerInstaLike(event)" style="background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=500'); background-size: cover; background-position: center;">
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0" id="heartAnimationOverlay">
+                            <svg class="w-24 h-24 text-red-500 fill-current filter drop-shadow-lg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </div>
+                        <div class="absolute bottom-2 right-2 bg-black/60 px-2 py-1 rounded text-[9px] text-white/90">Clique duplo para curtir 💖</div>
+                    </div>
+
+                    <div class="flex justify-between items-center p-3">
+                        <div class="flex space-x-4">
+                            <button id="likeHeartIcon" onclick="toggleInstaLikeBtn()" class="text-white hover:scale-110 transition">
+                                <svg class="w-6 h-6" id="heartSvg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            </button>
+                            <button onclick="openInstaComments()" class="text-white hover:scale-110 transition">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="px-3 text-xs leading-relaxed">
+                        <p><span class="font-bold">nosso_universo</span> Com você, tudo fica infinitamente melhor e mais iluminado. #MeuPortoSeguro #DiaDosNamorados #TeAmo</p>
+                        <p class="text-[10px] text-gray-500 mt-1">Há 2 horas</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-4 py-2 border-t border-white/10 bg-black flex justify-between items-center">
+                <button onclick="goHome()" class="text-xs text-gray-400 hover:text-white">✕ Sair</button>
+                <button onclick="unlockNextApp('whatsapp')" id="instaUnlockBtn" class="bg-gradient-to-r from-pink-600 to-amber-500 hover:from-pink-500 text-white font-extrabold px-5 py-2 rounded-full text-xs transition animate-pulse">
+                    Desbloquear WhatsApp ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- MODAL: INSTAGRAM STORIES -->
+        <div class="absolute inset-0 bg-black z-50 hidden flex-col justify-between p-4 pt-12" id="storyModal">
+            <div class="flex space-x-1 px-2" id="storyProgressBars">
+                <div class="h-1 bg-white/30 flex-1 rounded-full overflow-hidden"><div class="h-full bg-white w-0" id="storyProg"></div></div>
+            </div>
+
+            <div class="flex justify-between items-center px-2 mt-2">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-pink-500 p-0.5">
+                        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <span class="text-xs font-bold text-white">nosso_universo</span>
+                    <span class="text-[10px] text-white/50">4h</span>
+                </div>
+                <button class="text-white text-lg font-bold" onclick="closeStory()">✕</button>
+            </div>
+
+            <div class="flex-1 flex flex-col justify-center items-center text-center p-6 relative">
+                <div class="absolute inset-0 bg-cover bg-center rounded-2xl filter brightness-75 transition-all duration-300" id="storyImage"></div>
+                <div class="z-10 bg-black/40 backdrop-blur-sm p-4 rounded-xl border border-white/10 max-w-xs">
+                    <p class="text-sm font-bold text-white" id="storyText">Mensagem do Story...</p>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center p-4">
+                <span class="text-[10px] text-white/60">Arraste para responder</span>
+                <button onclick="nextStory()" class="bg-white/20 hover:bg-white/30 text-white text-xs px-4 py-2 rounded-full font-bold">Próximo ➔</button>
+            </div>
+        </div>
+
+        <!-- MODAL: COMENTÁRIOS INSTAGRAM -->
+        <div class="absolute inset-x-0 bottom-0 bg-[#121212] border-t border-white/20 rounded-t-3xl z-40 hidden flex-col p-4 max-h-[350px]" id="instaCommentsModal">
+            <div class="flex justify-between items-center border-b border-white/10 pb-2 mb-2">
+                <span class="font-bold text-sm">Comentários</span>
+                <button onclick="closeInstaComments()" class="text-pink-500 text-xs font-bold">Concluído</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto space-y-3 pr-1 text-xs" id="commentsBox">
+                <div class="flex space-x-2">
+                    <span class="font-bold text-pink-400">marcelo_amigo:</span>
+                    <p class="text-gray-300">Vocês são o casal mais lindo que eu conheço! 😍 Meta de vida.</p>
+                </div>
+                <div class="flex space-x-2">
+                    <span class="font-bold text-pink-400">ana_clara:</span>
+                    <p class="text-gray-300">Meu casal favorito de toda a internet!! Que surpresa linda ❤️</p>
+                </div>
+            </div>
+
+            <div class="flex items-center mt-3 pt-2 border-t border-white/10">
+                <input type="text" id="newCommentInput" placeholder="Adicione um comentário..." class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-xs focus:outline-none text-white">
+                <button onclick="addNewComment()" class="text-pink-500 font-bold text-xs ml-3">Publicar</button>
+            </div>
+        </div>
+
+        <!-- APP 3: WHATSAPP (A NOSSA CONEXÃO DIÁRIA) -->
+        <div class="app-view bg-[#0b141a] hidden flex-col justify-between pt-12 pb-6 z-30" id="app-whatsapp-view" style="background-image: radial-gradient(rgba(11,20,26,0.95), rgba(11,20,26,1)), url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');">
+            <div class="bg-[#202c33] p-3 flex justify-between items-center border-b border-white/5">
+                <div class="flex items-center space-x-2">
+                    <button onclick="goHome()" class="text-xs text-[#25D366] hover:text-white mr-1">◀ Voltar</button>
+                    <div class="w-9 h-9 rounded-full overflow-hidden bg-gray-600">
+                        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-bold text-white leading-tight">Meu Amor ❤️</h3>
+                        <p class="text-[9px] text-[#25D366] font-semibold" id="waStatus">Online</p>
+                    </div>
+                </div>
+                <div class="flex space-x-4 text-white/80">
+                    <span>📞</span>
+                    <span>📹</span>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 space-y-3 flex flex-col justify-end" id="whatsappChatWindow">
+                <div class="bg-[#202c33] text-white text-xs p-2.5 rounded-lg max-w-[80%] self-start rounded-tl-none shadow-md">
+                    <p class="leading-relaxed">Oi meu amor! Preparei esse chat especial para dizer o quanto você é essencial em todos os meus dias...</p>
+                    <span class="text-[9px] text-white/50 block text-right mt-1">12:00</span>
+                </div>
+
+                <div class="bg-[#202c33] text-white text-xs p-2.5 rounded-lg max-w-[80%] self-start rounded-tl-none shadow-md hidden" id="waPart3Bubble">
+                    <p class="leading-relaxed"><span class="font-extrabold text-pink-400 block mb-1">💌 Parte 3 da Carta:</span>
+                    "Nossas conversas diárias, as piadas internas que só a gente entende, as figurinhas bobas... tudo isso faz meu coração sorrir. Você é meu lar, minha paz e a pessoa que eu escolho amar todos os dias."</p>
+                    <span class="text-[9px] text-white/50 block text-right mt-1">12:01 ✔✔</span>
+                </div>
+
+                <div class="bg-[#202c33] text-white text-xs p-3 rounded-lg max-w-[85%] self-start rounded-tl-none shadow-md flex items-center space-x-3 hidden" id="waAudioBubble">
+                    <button class="bg-[#25D366] text-black w-9 h-9 rounded-full flex items-center justify-center font-bold text-base shadow-sm focus:outline-none" onclick="togglePlayAudioMessage()">
+                        <span id="waAudioPlayIcon">▶</span>
+                    </button>
+                    <div class="flex-1">
+                        <div class="h-1.5 w-full bg-white/20 rounded-full relative overflow-hidden">
+                            <div class="absolute h-full bg-[#25D366] w-0 transition-all duration-100" id="waAudioProgress"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-1 text-[9px] text-white/60">
+                            <span id="waAudioTime">0:00</span>
+                            <span class="flex items-center space-x-1">
+                                <span>🎙️ Mensagem de Voz</span>
+                                <span class="text-[#34b7f1]" id="waAudioBlueTicks">✔✔</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3 bg-[#1e2a30]" id="waInteractiveArea">
+                <p class="text-[10px] text-gray-400 font-bold mb-2 uppercase text-center tracking-wider">Escolha como responder 👇</p>
+                <div class="grid grid-cols-2 gap-2" id="waChoicesBox">
+                    <button onclick="sendWaResponse(1)" class="bg-[#202c33] hover:bg-emerald-900/30 text-white border border-[#25D366]/40 p-2 rounded-xl text-[11px] font-bold text-center leading-tight transition">
+                        "Ah que lindo! Eu também te amo infinitamente! 🥰"
+                    </button>
+                    <button onclick="sendWaResponse(2)" class="bg-[#202c33] hover:bg-emerald-900/30 text-white border border-[#25D366]/40 p-2 rounded-xl text-[11px] font-bold text-center leading-tight transition">
+                        "Você me faz chorar de amor! Como fez isso? ❤️"
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-4 py-2 border-t border-white/10 bg-[#1e2a30] flex justify-between items-center">
+                <span class="text-[10px] text-gray-400 font-medium">WhatsApp Conectado</span>
+                <button onclick="unlockNextApp('tiktok')" id="waUnlockBtn" class="bg-gradient-to-r from-emerald-500 to-[#25D366] hover:from-emerald-400 text-black font-extrabold px-5 py-2 rounded-full text-xs transition animate-pulse hidden">
+                    Liberar TikTok ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- APP 4: TIKTOK (O NOSSO VÍDEO INFINITO) -->
+        <div class="app-view bg-black hidden flex-col justify-between pt-12 pb-6 z-30" id="app-tiktok-view">
+            <div class="absolute top-12 left-0 w-full flex justify-center space-x-6 text-xs font-bold text-white/60 z-50 pointer-events-auto">
+                <span class="cursor-pointer hover:text-white">Seguindo</span>
+                <span class="text-white border-b-2 border-white pb-1 cursor-pointer">Para Você (FYP)</span>
+            </div>
+
+            <div class="flex-1 relative overflow-hidden" id="tiktokContainer">
+                <!-- Slide 1 -->
+                <div class="absolute inset-0 flex flex-col justify-end p-6 pb-16 transition-opacity duration-500 active-slide" id="tiktokSlide-1">
+                    <div class="absolute inset-0 z-0 bg-cover bg-center ken-burns" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=600');"></div>
+                    <div class="z-10 text-left max-w-[80%]">
+                        <h4 class="font-bold text-sm text-white">@nosso_amor_infinito</h4>
+                        <p class="text-xs text-white/90 mt-1 leading-relaxed">
+                            Vídeo 1 de 3: Nossas melhores viagens e momentos inesquecíveis juntinhos.
+                        </p>
+                        <div class="flex items-center space-x-2 mt-2 text-[10px] text-gray-300">
+                            <span>🎵</span>
+                            <marquee class="w-32">Trilha Sonora Original - Love of My Life</marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="absolute inset-0 flex flex-col justify-end p-6 pb-16 transition-opacity duration-500 opacity-0 pointer-events-none" id="tiktokSlide-2">
+                    <div class="absolute inset-0 z-0 bg-cover bg-center ken-burns" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=600');"></div>
+                    <div class="z-10 text-left max-w-[80%]">
+                        <h4 class="font-bold text-sm text-white">@nosso_amor_infinito</h4>
+                        <p class="text-xs text-white/90 mt-1 leading-relaxed">
+                            Vídeo 2 de 3: Suas caretas, risadas espontâneas e os pequenos instantes que alegram meu dia.
+                        </p>
+                        <div class="flex items-center space-x-2 mt-2 text-[10px] text-gray-300">
+                            <span>🎵</span>
+                            <marquee class="w-32">O Som Perfeito de Seus Risos</marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="absolute inset-0 flex flex-col justify-end p-6 pb-16 transition-opacity duration-500 opacity-0 pointer-events-none" id="tiktokSlide-3">
+                    <div class="absolute inset-0 z-0 bg-cover bg-center ken-burns" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=600');"></div>
+                    <div class="z-10 text-left max-w-[85%]">
+                        <span class="bg-amber-500 text-black text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-widest mb-1.5 inline-block">Declaração Final ❤️</span>
+                        <h4 class="font-bold text-sm text-white">@nosso_amor_infinito</h4>
+                        <p class="text-[11px] text-white/90 mt-1 leading-relaxed bg-black/30 p-2.5 rounded-lg border border-white/10 backdrop-blur-xs">
+                            "E assim chegamos ao fim do nosso celular virtual, mas ao começo eterno do resto das nossas vidas. Você é meu maior prêmio. Te amo hoje, amanhã e até o fim!"
+                        </p>
+                        <button onclick="revealUltimateGift()" class="mt-3.5 w-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-yellow-300 text-black font-extrabold py-3.5 px-4 rounded-xl text-[11px] uppercase tracking-widest shadow-xl shadow-yellow-500/20 active:scale-95 transform transition">
+                            🎁 Resgatar Meu Presente Real
+                        </button>
+                    </div>
+                </div>
+
+                <div class="absolute right-3 bottom-16 flex flex-col items-center space-y-4 z-20 text-white">
+                    <div class="w-9 h-9 rounded-full border border-white bg-pink-500 p-[1.5px] shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover rounded-full">
+                    </div>
+                    <div class="flex flex-col items-center cursor-pointer" onclick="toggleTiktokLike(this)">
+                        <span class="text-2xl" id="ttHeart">🤍</span>
+                        <span class="text-[10px] text-gray-200">10k</span>
+                    </div>
+                    <div class="flex flex-col items-center cursor-pointer" onclick="showAppNotification('tiktok', 'Deixe um comentário no nosso vídeo!')">
+                        <span class="text-2xl">💬</span>
+                        <span class="text-[10px] text-gray-200">512</span>
+                    </div>
+                    <div class="flex flex-col items-center cursor-pointer">
+                        <span class="text-2xl">🔗</span>
+                        <span class="text-[10px] text-gray-200">Enviado</span>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-black border-2 border-zinc-800 flex items-center justify-center animate-spin-slow mt-2">
+                        <div class="w-4 h-4 rounded-full bg-cover" style="background-image: url('https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=500');"></div>
+                    </div>
+                </div>
+
+                <div class="absolute left-3 top-1/2 transform -translate-y-1/2 flex flex-col space-y-4 z-30">
+                    <button onclick="changeTiktokSlide(-1)" class="w-8 h-8 bg-black/40 hover:bg-black/60 rounded-full flex items-center justify-center text-white text-xs border border-white/10">▲</button>
+                    <button onclick="changeTiktokSlide(1)" class="w-8 h-8 bg-black/40 hover:bg-black/60 rounded-full flex items-center justify-center text-white text-xs border border-white/10">▼</button>
+                </div>
+            </div>
+
+            <div class="px-4 py-2 border-t border-white/10 bg-black flex justify-between items-center text-[10px] text-white/50">
+                <button onclick="goHome()" class="hover:text-white uppercase font-bold text-xs tracking-wider">✕ Sair do TikTok</button>
+                <span>Fase 4 - Finalizado! ✨</span>
+            </div>
+        </div>
+
+        <!-- INDICADOR DE HOME GERAL (ESTILO IPHONE) -->
+        <div class="home-indicator" id="homeIndicator" onclick="goHome()"></div>
+    </div>
+
+    <!-- MODAL FINAL: O PRESENTE REAL -->
+    <div class="fixed inset-0 bg-black/95 backdrop-blur-md z-100 hidden flex-col justify-center items-center p-6 text-center" id="giftModal">
+        <div class="bg-gradient-to-b from-[#1c1124] to-[#120a1a] rounded-3xl p-8 border border-yellow-500/30 max-w-sm w-full relative shadow-2xl">
+            <div class="absolute -top-12 left-1/2 transform -translate-x-1/2 text-6xl animate-bounce">🎁</div>
+            
+            <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 mt-4 font-['Outfit']">Parabéns Meu Amor!</h2>
+            <p class="text-xs text-gray-400 mt-1 uppercase tracking-widest font-semibold">Você concluuiu todos os pilares!</p>
+            
+            <div class="my-6 space-y-4">
+                <div class="p-4 bg-white/5 rounded-2xl border border-white/10 text-center">
+                    <p class="text-[10px] text-yellow-400 uppercase font-black tracking-widest">Seu Presente Cupom</p>
+                    <h3 class="text-lg font-bold text-white mt-1">🎟️ VALE-JANTAR ROMÂNTICO COMPLETO</h3>
+                    <p class="text-xs text-gray-300 mt-2">Válido para o restaurante da sua preferência, com direito a sobremesa e minha companhia exclusiva.</p>
+                </div>
+
+                <div class="p-4 bg-white/5 rounded-2xl border border-white/10 text-center">
+                    <p class="text-[10px] text-yellow-400 uppercase font-black tracking-widest">Onde Encontrar Seu Presente Físico</p>
+                    <p class="text-xs text-gray-200 font-medium leading-relaxed mt-1">
+                        "Olhe no armário do quarto, dentro daquela gaveta secreta ou sob a penteadeira... deixei um embrulho especial com seu chocolate preferido!"
+                    </p>
+                </div>
+            </div>
+
+            <button onclick="closeGiftModal()" class="w-full bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 text-black font-black py-3.5 rounded-xl text-xs uppercase tracking-widest shadow-lg shadow-yellow-500/10 active:scale-95 transform transition">
+                Comemorar Juntos! ❤️🥂
+            </button>
+        </div>
+    </div>
+
+    <!-- BANNER DE NOTIFICAÇÃO VIRTUAL (IN-APP POPUP) -->
+    <div class="absolute top-16 left-1/2 transform -translate-x-1/2 w-80 bg-[#1e2a30]/95 backdrop-blur-lg border border-white/10 rounded-2xl p-3.5 text-xs text-white z-50 shadow-2xl transition-all duration-500 translate-y-[-150%] opacity-0 pointer-events-none" id="popupNotification">
+        <div class="flex items-center space-x-2">
+            <span id="notifIcon" class="text-lg">💖</span>
+            <div class="flex-1">
+                <span class="font-bold text-[10px] text-pink-400 uppercase tracking-wider" id="notifTitle">Aviso</span>
+                <p class="mt-0.5 text-white/90 font-medium" id="notifText">Sua notificação...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seu arquivo JavaScript externo -->
+    <script src="js.js" defer></script>
+</body>
+</html>
